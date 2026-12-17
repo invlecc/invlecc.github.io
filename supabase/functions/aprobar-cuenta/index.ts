@@ -10,7 +10,8 @@
 //
 // Secretos que necesita (Supabase > Edge Functions > Secrets):
 //   URL_SITIO  dirección del sitio en GitHub Pages; a ella llega la persona desde el correo.
-// SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY ya los pone Supabase automáticamente.
+// SUPABASE_URL y la llave secreta ya los pone Supabase automáticamente
+// (SUPABASE_SECRET_KEYS en proyectos nuevos, SUPABASE_SERVICE_ROLE_KEY en los antiguos).
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
@@ -24,12 +25,22 @@ const responder = (cuerpo: unknown, status = 200) =>
 
 const ROLES = ['administrador', 'encargado', 'usuario'];
 
+function llaveSecreta(): string {
+  try {
+    const llaves = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}');
+    if (llaves.default) return llaves.default;
+  } catch { /* formato inesperado: se usa la llave antigua */ }
+  return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return responder({ error: 'Método no permitido' }, 405);
 
   try {
-    const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const admin = createClient(Deno.env.get('SUPABASE_URL')!, llaveSecreta(), {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
 
     // 1. ¿Quién llama, y es administrador?
     const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
