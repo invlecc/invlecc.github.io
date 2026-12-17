@@ -63,9 +63,9 @@ Para verla en el computador: abrir una terminal en la carpeta `web` y ejecutar `
 8. **Project Settings > API**: copiar *Project URL* y la llave *anon public* en `web/js/config.js`.
 
 ### 2. GitHub
-1. El repositorio ya está creado: `DanielUbaque/inventario-LECC`.
+1. El repositorio ya está creado: `invlecc/invlecc.github.io` (organización `invlecc`).
 2. Las tareas automáticas ya están en `.github/workflows/`.
-3. **Settings > Pages**: en *Source* elegir *GitHub Actions*. La dirección queda como `https://danielubaque.github.io/inventario-LECC/`.
+3. **Settings > Pages**: en *Source* elegir *GitHub Actions*. La dirección queda como `https://invlecc.github.io/`.
 4. **Settings > Secrets and variables > Actions**: crear `SUPABASE_URL` y `SUPABASE_ANON_KEY` (para la tarea que mantiene activo el proyecto).
 5. Poner esa dirección en `URL_SITIO` de `web/js/config.js`, para que los QR apunten al sitio publicado.
 
