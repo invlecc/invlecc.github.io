@@ -39,7 +39,7 @@ supabase/
   01_esquema.sql             tablas, reglas y permisos
   02_primer_administrador.sql
   functions/aprobar-cuenta/  Edge Function
-mover-a-github-workflows/     van en .github/workflows/ (ver paso 2.1)
+.github/workflows/
   publicar-sitio.yml         publica web/ en GitHub Pages
   mantener-activo.yml        evita que Supabase pause el proyecto gratuito
 ```
@@ -63,9 +63,9 @@ Para verla en el computador: abrir una terminal en la carpeta `web` y ejecutar `
 8. **Project Settings > API**: copiar *Project URL* y la llave *anon public* en `web/js/config.js`.
 
 ### 2. GitHub
-1. Mover los dos archivos de `mover-a-github-workflows/` a una carpeta `.github/workflows/` (GitHub solo lee las tareas automáticas desde ahí) y borrar la carpeta vacía.
-2. Crear un repositorio (por ejemplo `lecc`) y subir esta carpeta.
-3. **Settings > Pages**: en *Source* elegir *GitHub Actions*. La dirección queda como `https://USUARIO.github.io/lecc/`.
+1. El repositorio ya está creado: `DanielUbaque/inventario-LECC`.
+2. Las tareas automáticas ya están en `.github/workflows/`.
+3. **Settings > Pages**: en *Source* elegir *GitHub Actions*. La dirección queda como `https://danielubaque.github.io/inventario-LECC/`.
 4. **Settings > Secrets and variables > Actions**: crear `SUPABASE_URL` y `SUPABASE_ANON_KEY` (para la tarea que mantiene activo el proyecto).
 5. Poner esa dirección en `URL_SITIO` de `web/js/config.js`, para que los QR apunten al sitio publicado.
 
