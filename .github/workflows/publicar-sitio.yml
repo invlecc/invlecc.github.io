@@ -4,7 +4,7 @@ name: Publicar sitio
 on:
   push:
     branches: [main]
-    paths: ['web/**']
+    paths: ['web/**', '.github/workflows/publicar-sitio.yml']
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: web
       - id: despliegue
