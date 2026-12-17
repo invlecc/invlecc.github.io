@@ -9,10 +9,10 @@
 // La "service_role key" NUNCA va aquí.
 
 export const CONFIG = {
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_URL: 'https://muvbppycsfvxtyutqbri.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_-IQd1NJ8XArfdtqbRMRiAA_vK4swUHG',
 
   // Dirección pública del sitio, para los QR. Ejemplo: 'https://tu-usuario.github.io/lecc/'
   // Si se deja vacía, se usa la dirección desde donde se abrió la página.
-  URL_SITIO: '',
+  URL_SITIO: 'https://invlecc.github.io/',
 };
