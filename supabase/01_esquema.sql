@@ -303,6 +303,9 @@ grant insert on public.solicitudes_cuenta to anon;
 grant select, insert, update on public.perfiles, public.solicitudes_cuenta, public.equipos, public.prestamos, public.ingresos to authenticated;
 grant delete on public.equipos to authenticated;
 grant execute on function public.ping() to anon;
+-- Las reglas RLS llaman a estas funciones con el rol de quien consulta: necesita poder ejecutarlas.
+grant usage on schema public to anon, authenticated;
+grant execute on function public.es_activo(), public.es_staff(), public.es_admin() to authenticated;
 
 alter table public.perfiles           enable row level security;
 alter table public.solicitudes_cuenta enable row level security;
