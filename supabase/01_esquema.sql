@@ -303,6 +303,8 @@ grant insert on public.solicitudes_cuenta to anon;
 grant select, insert, update on public.perfiles, public.solicitudes_cuenta, public.equipos, public.prestamos, public.ingresos to authenticated;
 grant delete on public.equipos to authenticated;
 grant execute on function public.ping() to anon;
+-- service_role es el rol de la Edge Function (llave secreta). Ignora RLS, pero igual necesita permiso sobre las tablas.
+grant all on public.perfiles, public.solicitudes_cuenta, public.equipos, public.prestamos, public.ingresos to service_role;
 -- Las reglas RLS llaman a estas funciones con el rol de quien consulta: necesita poder ejecutarlas.
 grant usage on schema public to anon, authenticated;
 grant execute on function public.es_activo(), public.es_staff(), public.es_admin() to authenticated;
